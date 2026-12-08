@@ -1,15 +1,15 @@
 import React from "react";
-import { Link } from "react-router-dom";
 import BrandLayout from "@/components/brand/BrandLayout";
 import {
   Rise,
-  Eyebrow,
   SectionHead,
   CTA,
 } from "@/components/brand/ui";
 import ChooseNextStep from "@/components/brand/ChooseNextStep";
-import { LAYERS, VALUE_CHAIN, PROCESS, TOTAL_PARAMS } from "@/data/guide";
-import { CASE_STUDIES } from "@/data/caseStudies";
+import RebirthHero from "@/components/home/RebirthHero";
+import CaseStudiesShowcase from "@/components/home/CaseStudiesShowcase";
+import LeakDiagnosisSection from "@/components/home/LeakDiagnosisSection";
+import { LAYERS, VALUE_CHAIN, PROCESS } from "@/data/guide";
 
 const LEAKS = [
   {
@@ -162,270 +162,16 @@ const DELIVERABLE_CARD_DETAILS = [
   },
 ];
 
+const BELIEF_TONES = ["cyan", "violet", "magenta"];
+
 export default function Home() {
-  const diagnosticConsoleRef = React.useRef(null);
-  const [diagnosticProgress, setDiagnosticProgress] = React.useState(0);
-
-  React.useEffect(() => {
-    const consoleElement = diagnosticConsoleRef.current;
-    if (!consoleElement) return undefined;
-
-    let animationFrame;
-    let observer;
-    let started = false;
-
-    const startAnimation = () => {
-      if (started) return;
-      started = true;
-
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        setDiagnosticProgress(1);
-        return;
-      }
-
-      const duration = 1600;
-      let startTime;
-      const animate = (time) => {
-        if (startTime === undefined) startTime = time;
-        const linearProgress = Math.min((time - startTime) / duration, 1);
-        setDiagnosticProgress(1 - (1 - linearProgress) ** 3);
-
-        if (linearProgress < 1) {
-          animationFrame = window.requestAnimationFrame(animate);
-        }
-      };
-
-      animationFrame = window.requestAnimationFrame(animate);
-    };
-
-    if (!("IntersectionObserver" in window)) {
-      startAnimation();
-    } else {
-      observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) {
-            observer.disconnect();
-            startAnimation();
-          }
-        },
-        { threshold: 0.2 }
-      );
-      observer.observe(consoleElement);
-    }
-
-    return () => {
-      observer?.disconnect();
-      if (animationFrame) window.cancelAnimationFrame(animationFrame);
-    };
-  }, []);
-
   return (
     <BrandLayout>
       {/* ============================================================ HERO */}
-      <section
-        className="relative overflow-hidden -mt-[var(--nav-h)] pt-[var(--nav-h)]"
-        data-testid="home-hero"
-      >
-        <div className="aurora" aria-hidden="true" />
-        <div className="persp-grid" aria-hidden="true" />
-        <div className="relative mx-auto max-w-[1280px] px-5 sm:px-8 pt-10 pb-12 md:pt-24 md:pb-28">
-          <div className="mx-auto max-w-4xl text-center">
-            <div>
-              <Rise>
-                <Eyebrow>
-                  13 Layers &middot; {TOTAL_PARAMS} Parameters &middot; 1 Objective
-                </Eyebrow>
-              </Rise>
-              <Rise delay={90}>
-                <h1 className="mt-4 font-display font-semibold text-[2.25rem] leading-[1.02] sm:mt-6 sm:text-[3.6rem] lg:text-[4.4rem] lg:leading-[0.98] text-white">
-                  Your website is <span className="brand-text doctor-glitch whitespace-nowrap font-normal">leaking revenue</span>
-                  <br />
-                  We find out where.
-                </h1>
-              </Rise>
-              <Rise delay={170}>
-                <p className="home-hero-copy mx-auto mt-5 max-w-[52ch] text-base md:mt-7 md:text-lg leading-relaxed text-white/60">
-                  A forensic diagnostic for founders and CEOs. We evaluate your website as a
-                  commercial system &mdash; not a design &mdash; across 13 layers and{" "}
-                  {TOTAL_PARAMS} parameters, then tell you the five things to fix first.
-                </p>
-              </Rise>
-              <Rise delay={250}>
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-3.5 sm:mt-9">
-                  <CTA to="/apply" testid="hero-apply-cta">
-                    Claim a founding slot
-                  </CTA>
-                  <CTA to="/guide" testid="hero-guide-cta" variant="ghost">
-                    Read the field guide
-                  </CTA>
-                </div>
-              </Rise>
-              <Rise delay={320}>
-                <div className="mt-6 flex flex-wrap items-center justify-center gap-x-7 gap-y-2 font-mono text-[9.5px] tracking-[0.16em] uppercase text-white/40 sm:mt-8">
-                  <span className="inline-flex items-center gap-2">
-                    <span aria-hidden="true" className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-400" />
-                    <span><strong className="font-bold text-white">5</strong> founding cohort slots left</span>
-                  </span>
-                  <span className="hidden sm:inline">&middot;</span>
-                  <span>Founding rate &middot; booking order</span>
-                  <span className="hidden sm:inline">&middot;</span>
-                  <span>Ecommerce &amp; DTC &middot; B2B &amp; SaaS &middot; Professional services</span>
-                </div>
-              </Rise>
-            </div>
-          </div>
+      <RebirthHero />
 
-          <Rise delay={360}>
-            <section
-              ref={diagnosticConsoleRef}
-              className="home-diagnostic-console mx-auto mt-12 max-w-[1180px] text-left md:mt-16"
-              data-testid="home-diagnostic-console"
-              aria-label="Illustrative diagnostic console preview, not live audit data"
-            >
-              <header className="diagnostic-console-header">
-                <div className="diagnostic-console-brand">
-                  <span className="diagnostic-console-lights" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                  <span>DIAGNOSTIC_SYS_v4.2 // TELEMETRY CONSOLE</span>
-                  <span className="diagnostic-preview-tag">Illustrative preview</span>
-                </div>
-                <div className="diagnostic-console-status">
-                  <span className="diagnostic-live-badge">STATUS: PREVIEW MODE</span>
-                  <span>{Math.round(TOTAL_PARAMS * diagnosticProgress)}/{TOTAL_PARAMS} NODES ACTIVE</span>
-                </div>
-              </header>
-
-              <div className="diagnostic-metrics">
-                <article className="diagnostic-metric">
-                  <div className="diagnostic-metric-topline">
-                    <span>UNSEEN FRICTION SCORE</span>
-                    <span className="diagnostic-critical">CRITICAL</span>
-                  </div>
-                  <div className="diagnostic-metric-value">
-                    {(72.4 * diagnosticProgress).toFixed(1)}<span>/100</span>
-                  </div>
-                  <div
-                    className="diagnostic-meter diagnostic-meter-risk"
-                    role="progressbar"
-                    aria-label="Unseen friction score"
-                    aria-valuemin="0"
-                    aria-valuemax="100"
-                    aria-valuenow={(72.4 * diagnosticProgress).toFixed(1)}
-                  >
-                    <span style={{ width: `${(72.4 * diagnosticProgress).toFixed(2)}%` }} />
-                  </div>
-                </article>
-
-                <article className="diagnostic-metric">
-                  <div className="diagnostic-metric-topline">
-                    <span>LEAK CONVERSION RATE</span>
-                    <span className="diagnostic-cyan">{(-3.42 * diagnosticProgress).toFixed(2)}%</span>
-                  </div>
-                  <div className="diagnostic-metric-value">
-                    <span className="diagnostic-amount">
-                      ${Math.round(142800 * diagnosticProgress).toLocaleString("en-US")}
-                    </span>
-                    <span className="diagnostic-period">/mo</span>
-                    <span className="diagnostic-estimate-label">estimated</span>
-                  </div>
-                  <div
-                    className="diagnostic-meter diagnostic-meter-flow"
-                    role="progressbar"
-                    aria-label="Leak conversion rate indicator"
-                    aria-valuemin="0"
-                    aria-valuemax="100"
-                    aria-valuenow={(64 * diagnosticProgress).toFixed(1)}
-                  >
-                    <span style={{ width: `${(64 * diagnosticProgress).toFixed(2)}%` }} />
-                  </div>
-                </article>
-
-                <article className="diagnostic-metric">
-                  <div className="diagnostic-metric-topline">
-                    <span>PARAMETER INTEGRITY</span>
-                    <span className="diagnostic-green">INDEXED</span>
-                  </div>
-                  <div className="diagnostic-metric-value">
-                    {Math.round(TOTAL_PARAMS * diagnosticProgress)}<span>/{TOTAL_PARAMS} parameters</span>
-                  </div>
-                  <div
-                    className="diagnostic-meter diagnostic-meter-complete"
-                    role="progressbar"
-                    aria-label="Parameter integrity"
-                    aria-valuemin="0"
-                    aria-valuemax={TOTAL_PARAMS}
-                    aria-valuenow={Math.round(TOTAL_PARAMS * diagnosticProgress)}
-                  >
-                    <span style={{ width: `${(100 * diagnosticProgress).toFixed(2)}%` }} />
-                  </div>
-                </article>
-              </div>
-
-              <div className="diagnostic-traffic-panel">
-                <div className="diagnostic-traffic-copy">
-                  <div className="diagnostic-traffic-label">LIVE TRAFFIC DIAGNOSTIC</div>
-                  <p>
-                    Evaluating multi-funnel intent fidelity across 14 discrete touchpoints. Top
-                    detected friction: <strong>Checkout Trust Disparity (#02).</strong>
-                  </p>
-                </div>
-                <div className="diagnostic-signals" aria-label="Illustrative diagnostic indicators">
-                  <span><i className="signal-cyan" />Clarity: 88%</span>
-                  <span><i className="signal-violet" />Friction: 34%</span>
-                  <span><i className="signal-pink" />Economics: 61%</span>
-                </div>
-              </div>
-            </section>
-          </Rise>
-
-        </div>
-      </section>
-
-      <section
-        className="home-client-logos border-y border-white/[0.07] py-7 sm:py-9"
-        aria-label="Illustrative client logo placeholders. Replace with approved client logos before publishing."
-      >
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <p className="mb-5 text-center font-mono text-[9px] font-semibold tracking-[0.22em] uppercase text-white/40 sm:mb-6">
-            Illustrative examples · fictional companies
-          </p>
-        </div>
-        <div className="home-client-logo-marquee space-y-5 sm:space-y-6">
-          {[false, true].map((reverse) => (
-            <div
-              key={reverse ? "reverse" : "forward"}
-              className={`marquee-track home-client-logo-track gap-8 sm:gap-10${reverse ? " marquee-track-reverse" : ""}`}
-            >
-              {[...CASE_STUDIES, ...CASE_STUDIES].map((study, index) => {
-                const isDuplicate = index >= CASE_STUDIES.length;
-                return (
-                  <Link
-                    key={`${study.id}-${index}`}
-                    to={`/case-studies#${study.id}`}
-                    aria-label={`View illustrative case study: ${study.name}`}
-                    aria-hidden={isDuplicate ? "true" : undefined}
-                    tabIndex={isDuplicate ? -1 : undefined}
-                    className="home-client-logo-card"
-                    style={{ "--case-study-accent": study.accent }}
-                  >
-                    <span className="home-client-logo-wordmark" aria-hidden="true">
-                      {study.wordmark}
-                    </span>
-                    <span className="home-client-logo-mark" aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* ==================================================== CASE STUDIES */}
+      <CaseStudiesShowcase />
 
       {/* ==================================================== VALUE CHAIN */}
       <section className="relative border-t border-white/[0.07] py-20 md:py-28" data-testid="home-belief-section">
@@ -446,61 +192,27 @@ export default function Home() {
             }
             sub="Your website sits inside a larger commercial chain. A failure anywhere in that chain creates a leak — and leaks compound quietly."
           />
-          <div className="value-chain-grid mt-12">
-            {VALUE_CHAIN.map((item, index) => (
-              <div key={item.label} className="glass value-chain-card rounded-[8px] px-4 py-4">
-                <div className="font-mono text-[9px] tracking-[0.2em] text-white/35">
-                  {String(index + 1).padStart(2, "0")}
-                </div>
-                <div className="mt-1.5 font-display font-semibold text-lg text-white">
-                  {item.label}
-                </div>
-                <div className="mt-1 text-[13px] leading-snug text-white/45">{item.leak}</div>
-              </div>
-            ))}
+          <div className="rb-belief-grid mt-12">
+            {VALUE_CHAIN.map((item, index) => {
+              const tone = BELIEF_TONES[index % BELIEF_TONES.length];
+              return (
+                <Rise key={item.label} delay={index * 45} className="h-full">
+                  <article className={`leak-card leak-card-${tone} h-full`}>
+                    <div className="leak-card-kicker">
+                      <span>{String(index + 1).padStart(2, "0")}</span> &middot; VALUE CHAIN
+                    </div>
+                    <h3>{item.label}</h3>
+                    <p>{item.leak}</p>
+                  </article>
+                </Rise>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ========================================================== LEAKS */}
-      <section className="relative border-t border-white/[0.07] py-20 md:py-28">
-        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-          <div className="grid gap-10 lg:grid-cols-[1.05fr,0.95fr] lg:items-center">
-            <SectionHead
-              eyebrow="What we find"
-              title="Six leaks we see again and again."
-              sub="None of them look broken. All of them cost money. Revenue enters the top of your funnel — and drips out through cracks nobody is watching."
-              className="max-w-none"
-            />
-            <Rise delay={140}>
-              <figure data-testid="home-funnel-visual" className="mx-auto max-w-[360px]">
-                <img
-                  src="/images/infographic-leaks.png"
-                  alt="Six glowing layers showing where website revenue intent leaks: clarity, trust, conversion, performance, qualification, and business"
-                  loading="lazy"
-                  className="block h-auto w-full rounded-[10px]"
-                />
-                <figcaption className="mt-3 font-mono text-[9px] font-semibold tracking-[0.2em] uppercase text-white/40">
-                  Six layers where intent leaks out
-                </figcaption>
-              </figure>
-            </Rise>
-          </div>
-          <div className="home-leaks-grid mt-12 grid gap-3.5 md:grid-cols-2 lg:grid-cols-3">
-            {LEAKS.map((l, i) => (
-              <Rise key={l.n} delay={i * 60} className="h-full">
-                <article className={`leak-card leak-card-${l.tone} h-full`}>
-                  <div className="leak-card-kicker">
-                    <span>{l.n}</span> &middot; WHAT WE FIND
-                  </div>
-                  <h3>{l.title}</h3>
-                  <p>{l.body}</p>
-                </article>
-              </Rise>
-            ))}
-          </div>
-        </div>
-      </section>
+      <LeakDiagnosisSection leaks={LEAKS} />
 
       {/* ========================================================= LAYERS */}
       <section className="home-method-section relative py-20 md:py-28">
