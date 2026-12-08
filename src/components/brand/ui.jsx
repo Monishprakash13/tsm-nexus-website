@@ -26,6 +26,7 @@ export function Rise({ children, className, delay = 0, as: As = "div" }) {
     <As
       ref={ref}
       data-seen="false"
+      data-reveal
       className={cn(
         "opacity-0 translate-y-5 transition-[opacity,transform] duration-[700ms] ease-out data-[seen=true]:opacity-100 data-[seen=true]:translate-y-0",
         className

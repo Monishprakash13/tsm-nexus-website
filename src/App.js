@@ -12,13 +12,18 @@ import FieldGuide from "@/pages/FieldGuide";
 import Apply from "@/pages/Apply";
 import Admin from "@/pages/Admin";
 import NotFound from "@/pages/NotFound";
+import CaseStudies from "@/pages/CaseStudies";
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
 
   useLayoutEffect(() => {
-    window.scrollTo(0, 0);
-  }, [pathname]);
+    if (hash) {
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [pathname, hash]);
 
   return null;
 }
@@ -69,6 +74,7 @@ export function AppRoutes() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/guide" element={<FieldGuide />} />
           <Route path="/apply" element={<Apply />} />
+          <Route path="/case-studies" element={<CaseStudies />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/404" element={<NotFound />} />
           <Route path="*" element={<NotFound />} />

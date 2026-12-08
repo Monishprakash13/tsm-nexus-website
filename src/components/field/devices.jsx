@@ -28,6 +28,7 @@ export function Reveal({ children, className, delay = 0, as: As = "div", style }
   return (
     <As
       ref={ref}
+      data-reveal
       className={cn(
         "transition-[opacity,transform] duration-[600ms] ease-out",
         seen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3",
@@ -112,6 +113,7 @@ export function Stamp({ children = "Revenue Leak", tone = "red", className }) {
   return (
     <span
       ref={ref}
+      data-reveal
       data-testid="revenue-leak-stamp"
       className={cn(
         "stamp select-none",

@@ -9,6 +9,7 @@ import {
 } from "@/components/brand/ui";
 import ChooseNextStep from "@/components/brand/ChooseNextStep";
 import { LAYERS, VALUE_CHAIN, PROCESS, TOTAL_PARAMS } from "@/data/guide";
+import { CASE_STUDIES } from "@/data/caseStudies";
 
 const LEAKS = [
   {
@@ -383,45 +384,78 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ==================================================== VALUE CHAIN */}
-      <section className="relative border-t border-white/[0.07] py-20 md:py-28">
+      <section
+        className="home-client-logos border-y border-white/[0.07] py-7 sm:py-9"
+        aria-label="Illustrative client logo placeholders. Replace with approved client logos before publishing."
+      >
         <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
-      <SectionHead
-        className="home-belief-heading"
-        eyebrow="The belief"
-        title={
-          <>
-            <span className="whitespace-nowrap">
-              Websites don't exist just to{" "}
-              <span className="brand-text doctor-glitch text-[0.75em] font-normal">look good</span>.
-            </span>
-            <br />
-            They exist to <span className="brand-text doctor-glitch text font-black uppercase">PERFORM</span>
-          </>
-        }
-        sub="Your website sits inside a larger commercial chain. A failure anywhere in that chain creates a leak — and leaks compound quietly."
-      />
-          <div className="value-chain-marquee mt-12 space-y-3">
-            {[VALUE_CHAIN.slice(0, 5), VALUE_CHAIN.slice(5)].map((row, rowIndex) => (
-              <div
-                key={`value-chain-row-${rowIndex}`}
-                className={`marquee-track gap-3${rowIndex === 1 ? " marquee-track-reverse" : ""}`}
-              >
-                {[...row, ...row].map((n, i) => (
-                  <div
-                    key={`${n.label}-${i}`}
-                    aria-hidden={i >= row.length ? "true" : undefined}
-                    className="glass shrink-0 rounded-[8px] px-5 py-4 min-w-[210px]"
+          <p className="mb-5 text-center font-mono text-[9px] font-semibold tracking-[0.22em] uppercase text-white/40 sm:mb-6">
+            Illustrative examples · fictional companies
+          </p>
+        </div>
+        <div className="home-client-logo-marquee space-y-5 sm:space-y-6">
+          {[false, true].map((reverse) => (
+            <div
+              key={reverse ? "reverse" : "forward"}
+              className={`marquee-track home-client-logo-track gap-8 sm:gap-10${reverse ? " marquee-track-reverse" : ""}`}
+            >
+              {[...CASE_STUDIES, ...CASE_STUDIES].map((study, index) => {
+                const isDuplicate = index >= CASE_STUDIES.length;
+                return (
+                  <Link
+                    key={`${study.id}-${index}`}
+                    to={`/case-studies#${study.id}`}
+                    aria-label={`View illustrative case study: ${study.name}`}
+                    aria-hidden={isDuplicate ? "true" : undefined}
+                    tabIndex={isDuplicate ? -1 : undefined}
+                    className="home-client-logo-card"
+                    style={{ "--case-study-accent": study.accent }}
                   >
-                    <div className="font-mono text-[9px] tracking-[0.2em] text-white/35">
-                      {String(rowIndex * 5 + (i % row.length) + 1).padStart(2, "0")}
-                    </div>
-                    <div className="mt-1.5 font-display font-semibold text-lg text-white">
-                      {n.label}
-                    </div>
-                    <div className="mt-1 text-[13px] leading-snug text-white/45">{n.leak}</div>
-                  </div>
-                ))}
+                    <span className="home-client-logo-wordmark" aria-hidden="true">
+                      {study.wordmark}
+                    </span>
+                    <span className="home-client-logo-mark" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                  </Link>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ==================================================== VALUE CHAIN */}
+      <section className="relative border-t border-white/[0.07] py-20 md:py-28" data-testid="home-belief-section">
+        <div className="mx-auto max-w-[1280px] px-5 sm:px-8">
+          <SectionHead
+            className="home-belief-heading"
+            eyebrow="The belief"
+            title={
+              <>
+                <span>
+                  <span className="home-belief-word">Websites</span> don't exist just to{" "}
+                  <span className="brand-text doctor-glitch text-[0.75em] font-normal">look good</span>.
+                </span>
+                <br />
+                They exist to{" "}
+                <span className="brand-text doctor-glitch font-black uppercase">PERFORM</span>
+              </>
+            }
+            sub="Your website sits inside a larger commercial chain. A failure anywhere in that chain creates a leak — and leaks compound quietly."
+          />
+          <div className="value-chain-grid mt-12">
+            {VALUE_CHAIN.map((item, index) => (
+              <div key={item.label} className="glass value-chain-card rounded-[8px] px-4 py-4">
+                <div className="font-mono text-[9px] tracking-[0.2em] text-white/35">
+                  {String(index + 1).padStart(2, "0")}
+                </div>
+                <div className="mt-1.5 font-display font-semibold text-lg text-white">
+                  {item.label}
+                </div>
+                <div className="mt-1 text-[13px] leading-snug text-white/45">{item.leak}</div>
               </div>
             ))}
           </div>

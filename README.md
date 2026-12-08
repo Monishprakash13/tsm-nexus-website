@@ -8,7 +8,7 @@ React site for [tsmnexus.in](https://tsmnexus.in).
 - `npm test -- --watchAll=false` runs the tests once.
 - `npm run build` creates the production assets, pre-renders every public route into standalone HTML, generates `build/404.html`, and refreshes the upload-ready `hostinger-frontend/` directory.
 
-The public routes are `/`, `/method`, `/cohort`, `/contact`, `/guide`, and `/apply`. Route titles, descriptions, canonicals, and Open Graph tags are defined in `src/lib/seo.js`. Update those values when the SEO team supplies final copy.
+The public routes are `/`, `/method`, `/cohort`, `/contact`, `/guide`, `/apply`, and `/case-studies`. Route titles, descriptions, canonicals, and Open Graph tags are defined in `src/lib/seo.js`. Update those values when the SEO team supplies final copy.
 
 ## Apache / Hostinger deployment
 

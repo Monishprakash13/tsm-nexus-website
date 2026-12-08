@@ -8,6 +8,7 @@ export const PUBLIC_ROUTES = [
   "/contact",
   "/guide",
   "/apply",
+  "/case-studies",
 ];
 
 const pageMetadata = {
@@ -40,6 +41,11 @@ const pageMetadata = {
     title: "Apply for a Website Audit | TSM Nexus",
     description:
       "Apply for a TSM Nexus website audit. Tell us about your business, website and objectives.",
+  },
+  "/case-studies": {
+    title: "Illustrative Case Studies | TSM Nexus",
+    description:
+      "Explore fictional examples showing how a structured website diagnostic can identify customer friction and focus improvement efforts.",
   },
 };
 
